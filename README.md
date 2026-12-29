@@ -189,9 +189,11 @@ tar -xvf js-debug-dap-v1.117.0.tar.gz -C "$nvim_data_dir"
 | `<leader>rn` | 重命名符号 |
 | `<leader>ca` | 代码操作 |
 
-IntelliJ LSP 附加到 Java / Kotlin 缓冲区后，可用 `<leader>jrr` 运行入口、`<leader>jrd` 启动调试、`<leader>jrt` 运行当前测试。
+IntelliJ LSP 附加到 Java / Kotlin 缓冲区后，可用 `<leader>jrr` 运行入口、`<leader>jrt` 运行当前测试。
 
 ### 调试（DAP）
+
+调试 Java / Kotlin 时，打开定义 `main` 的源文件，等 IntelliJ LSP 完成项目导入和索引。用 `<leader>db` 设置断点，再按 `<leader>dc` 启动调试。有多个配置时，在列表中选择 `IntelliJ: debug …`。命中断点后，再按 `<leader>dc` 继续运行。程序输出可在 DAP REPL 中查看，断点跳转复用已有窗口。
 
 调试 Rust 时，用 `<leader>db` 设置断点，再按 `<leader>dc` 启动 Cargo 项目中已经构建好的 debug 二进制。项目有多个二进制目标时，优先运行以当前文件为入口的目标，无法唯一确定时会弹出已构建目标的列表。首次生成产物或需要让改动生效时，在项目中执行 `cargo build`。
 

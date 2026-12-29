@@ -1,5 +1,19 @@
 local dap = require("dap")
 local dapui = require("dapui")
+local intellij_run = require("intellij-lsp.run")
+
+dap.defaults[intellij_run.ADAPTER_ID].switchbuf = "useopen,uselast"
+
+-- Debug output is already visible in the DAP REPL.
+local output_listeners = dap.listeners.before.event_output
+local open_intellij_output = output_listeners["intellij-lsp.run.panel"]
+if open_intellij_output then
+  output_listeners["intellij-lsp.run.panel"] = function(session)
+    if not intellij_run.owns(session) or session.config.noDebug == true then
+      open_intellij_output(session)
+    end
+  end
+end
 
 dapui.setup({
   icons = {
