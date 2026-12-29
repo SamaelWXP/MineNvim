@@ -30,6 +30,7 @@
 - Java / Kotlin
   `intellij-lsp.nvim` 首次启动时自动下载 `intellij-server`，需要 `curl` 和平台解包工具（macOS 使用 `unzip`）。在项目根目录运行 `nvim`，或直接打开 `.java` / `.kt` 文件。项目未配置 JDK 时可以通过 `JAVA_HOME` 指定默认 JDK。
   首次启动服务时按提示选择地区、阅读并确认 EULA、选择是否共享使用数据，再通过 `:IntellijLspLicense` 激活试用或授权。运行 `:checkhealth intellij-lsp` 查看状态。
+  `completion = true` 让插件接入 Neovim 内建补全，输入标识符或 `.` 后会自动弹出菜单。
 
 另外，这套配置没有使用 `nvim-treesitter` 插件，而是假定 parser 会手动放在 `~/.config/nvim/parser/` 下。若要让折叠、高亮和 `after/queries/*` 里的自定义查询真正生效，需要提前准备对应语言的 Treesitter parser。
 
