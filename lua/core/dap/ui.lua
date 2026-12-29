@@ -81,7 +81,11 @@ dapui.setup({
   wrap = false,
 })
 
-dap.listeners.before.attach.dapui = dapui.open
+dap.listeners.before.attach.dapui = function(_, err)
+  if not err then
+    dapui.open()
+  end
+end
 dap.listeners.before.launch.dapui = dapui.open
 dap.listeners.before.event_terminated.dapui = dapui.close
 dap.listeners.before.event_exited.dapui = dapui.close

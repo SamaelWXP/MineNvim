@@ -133,6 +133,7 @@ tar -xvf js-debug-dap-v1.117.0.tar.gz -C "$nvim_data_dir"
 │   │       ├── python.lua   #   Python (debugpy)
 │   │       ├── js.lua       #   JavaScript (js-debug)
 │   │       ├── rust.lua     #   Rust (CodeLLDB)
+│   │       ├── jvm.lua      #   Gradle JVM 调试
 │   │       ├── ui.lua       #   nvim-dap-ui
 │   │       ├── highlights.lua
 │   │       └── keymaps.lua
@@ -194,6 +195,8 @@ IntelliJ LSP 附加到 Java / Kotlin 缓冲区后，可用 `<leader>jrr` 运行�
 ### 调试（DAP）
 
 调试 Java / Kotlin 时，打开定义 `main` 的源文件，等 IntelliJ LSP 完成项目导入和索引。用 `<leader>db` 设置断点，再按 `<leader>dc` 启动调试。有多个配置时，在列表中选择 `IntelliJ: debug …`。命中断点后，再按 `<leader>dc` 继续运行。程序输出可在 DAP REPL 中查看，断点跳转复用已有窗口。
+
+在带有 `gradlew` 的 Gradle 应用中，先用 `<leader>db` 设置断点，再按 `<leader>dc` 选择 `Gradle: Run and Debug`。Neovim 会在源码所属的 Gradle 模块运行 `run --debug-jvm`，等 JVM 就绪后附加并下发断点。应用输出显示在 DAP REPL 中。
 
 调试 Rust 时，用 `<leader>db` 设置断点，再按 `<leader>dc` 启动 Cargo 项目中已经构建好的 debug 二进制。项目有多个二进制目标时，优先运行以当前文件为入口的目标，无法唯一确定时会弹出已构建目标的列表。首次生成产物或需要让改动生效时，在项目中执行 `cargo build`。
 
