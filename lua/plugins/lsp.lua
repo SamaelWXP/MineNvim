@@ -12,6 +12,7 @@ vim.lsp.enable({
 
 require("intellij-lsp").setup({
   default_sdk = vim.env.JAVA_HOME,
+  completion = true,
   colorscheme = false,
   completion = true,
   completeopt = false,
